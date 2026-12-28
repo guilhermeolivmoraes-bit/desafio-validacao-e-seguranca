@@ -19,7 +19,7 @@ public class EventService {
 	
 	@Transactional(readOnly = true)
 	public Page<EventDTO> findAll(Pageable pageable) {
-		Page<Event> page = repository.findAll(pageable);
+		Page<Event> page = repository.searchAll(pageable);
 		return page.map(x -> new EventDTO(x));
 	}
 
